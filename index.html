@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Poppy Playtime Hub</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+color:white;
+text-align:center;
+background:url("https://images6.alphacoders.com/120/1205891.jpg");
+background-size:cover;
+background-attachment:fixed;
+}
+
+header{
+background:rgba(0,0,0,0.85);
+padding:25px;
+box-shadow:0 0 20px red;
+}
+
+h1{
+color:#ff2e2e;
+font-size:45px;
+}
+
+#search{
+margin-top:15px;
+padding:10px;
+width:300px;
+border-radius:6px;
+border:none;
+}
+
+.steam{
+margin-top:10px;
+background:#1b2838;
+border:none;
+padding:12px 20px;
+color:white;
+border-radius:6px;
+cursor:pointer;
+}
+
+.games{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+padding:30px;
+}
+
+.game{
+background:rgba(0,0,0,0.85);
+width:240px;
+margin:20px;
+padding:15px;
+border-radius:12px;
+box-shadow:0 0 20px red;
+transition:0.3s;
+}
+
+.game:hover{
+transform:scale(1.07);
+}
+
+.game img{
+width:100%;
+border-radius:10px;
+}
+
+.install{
+background:#ff2e2e;
+border:none;
+padding:10px 15px;
+color:white;
+border-radius:6px;
+cursor:pointer;
+margin-top:10px;
+}
+
+.install:hover{
+background:#ff5555;
+}
+
+footer{
+background:rgba(0,0,0,0.9);
+padding:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<h1>Playtime store</h1>
+
+<button class="steam"
+onclick="window.open('https://store.steampowered.com/join/')">
+Criar conta Steam
+</button>
+
+<br>
+
+<input type="text" id="search" placeholder="Pesquisar jogo...">
+
+</header>
+
+<div class="games">
+
+<div class="game">
+<img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1721470/header.jpg">
+<h2>Poppy Playtime Chapter 1</h2>
+<button class="install" onclick="install('https://store.steampowered.com/app/1721470/')">
+Instalar
+</button>
+</div>
+
+<div class="game">
+<img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1817490/header.jpg">
+<h2>Poppy Playtime Chapter 2</h2>
+<button class="install" onclick="install('https://store.steampowered.com/app/1817490/')">
+Instalar
+</button>
+</div>
+
+<div class="game">
+<img src="https://cdn.cloudflare.steamstatic.com/steam/apps/2555190/header.jpg">
+<h2>Poppy Playtime Chapter 3</h2>
+<button class="install" onclick="install('https://store.steampowered.com/app/2555190/')">
+Instalar
+</button>
+</div>
+
+<div class="game">
+<img src="https://cdn.cloudflare.steamstatic.com/steam/apps/3008670/header.jpg">
+<h2>Poppy Playtime Chapter 4</h2>
+<button class="install" onclick="install('https://store.steampowered.com/app/3008670/')">
+Instalar
+</button>
+</div>
+
+<div class="game">
+<img src="https://shared.cloudflare.steamstatic.com/store_item_assets/steam/apps/4100940/header.jpg">
+<h2>Poppy Playtime Chapter 5</h2>
+<button class="install" onclick="install('https://store.steampowered.com/app/4100940/')">
+Instalar
+</button>
+</div>
+
+<div class="game">
+<img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1961460/header.jpg">
+<h2>Project Playtime</h2>
+<button class="install" onclick="install('https://store.steampowered.com/app/1961460/')">
+Instalar
+</button>
+</div>
+
+<div class="game">
+<img src="https://img.itch.zone/aW1nLzEzMTA3Njg2LnBuZw==/original/7O9nqD.png">
+<h2>The Hour of Joy</h2>
+<button class="install" onclick="install('https://detectivepikac2.itch.io/the-hour-of-joy-demo')">
+Instalar
+</button>
+</div>
+
+</div>
+
+<footer>
+  instalação da série Poppy Playtime
+</footer>
+
+<script>
+
+function install(link){
+window.open(link,"_blank");
+}
+
+document.getElementById("search").addEventListener("keyup",function(){
+
+let input=this.value.toLowerCase();
+let games=document.querySelectorAll(".game");
+
+games.forEach(function(game){
+
+let title=game.innerText.toLowerCase();
+
+game.style.display=title.includes(input)?"block":"none";
+
+});
+
+});
+
+</script>
+
+</body>
+</html>
